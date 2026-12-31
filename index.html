@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm Lab · Forward kinematics</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="bar"><a class="brand" href="#home"><svg viewBox="0 0 40 38" width="41" aria-hidden="true"><path d="M6 32L16 9L34 18" fill="none" stroke="#5eebba" stroke-width="6"/><g stroke="#081e2b" stroke-width="2"><circle cx="6" cy="32" r="6" fill="white"/><circle cx="16" cy="9" r="7" fill="#73bdff"/><circle cx="34" cy="18" r="6" fill="#ffd16b"/></g></svg>Arm Lab</a>
+<nav><a href="#home">Home</a><a href="#lessons">Lessons</a><a href="#lab">Try the arm</a><a href="#about">Reflection</a></nav></div></header>
+<main>
+<section id="home">
+<div class="hero"><div><div class="eyebrow">CSC4702 &nbsp; / &nbsp; Robotics &nbsp; / &nbsp; 2026–27</div><h1>Where will the<br><em>pen land?</em></h1>
+<p>Turn two joints on a robot arm and predict where its pen will touch the paper. That’s the idea behind <strong>forward kinematics</strong>.</p>
+<div class="row"><a class="btn" href="#lessons">Watch the lessons &nbsp; →</a><a class="btn clear" href="#lab">Try it yourself</a></div></div>
+<div class="heroArt"><svg viewBox="0 0 500 414" role="img" aria-label="Two links move a pen towards a star" id="heroSVG"></svg>
+<div class="row"><span>4 cm + 3 cm</span><button id="replay">↻ Replay motion</button></div></div></div>
+<div class="kicker">What you’ll learn</div>
+<div class="cards" id="cards"></div>
+<div class="byline"><b>Universiti Putra Malaysia</b> &nbsp; · &nbsp; Semester 1 &nbsp; / &nbsp; Project team &nbsp; <span class="team"></span></div>
+</section>
+<section id="lessons" hidden>
+<div class="eyebrow">Video gallery &nbsp; / &nbsp; Three levels</div><h2>Follow the pen.</h2>
+<div class="tabs" id="level"></div>
+<div class="split"><div><video id="movie" playsinline preload="metadata" controls aria-label="Forward kinematics lesson"></video>
+<div class="row tools"><label id="speakLabel"><input id="speak" type="checkbox"> Read aloud in English</label><a id="download" download>Save MP4 ↓</a></div>
+<p id="status" role="status" class="small">The moving tone follows the pen’s height. Read-aloud uses an English voice on your device.</p>
+<div class="live" id="live"></div></div>
+<aside><div class="kicker" id="audience"></div><h3 id="lessonName"></h3><p id="summary"></p><div id="chapters"></div></aside></div>
+<details><summary>Full English transcript</summary><div id="transcript"></div></details><a href="#lab" class="btn">Test the same arm &nbsp; →</a>
+</section>
+<section id="lab" hidden>
+<div class="eyebrow">Interactive lab &nbsp; / &nbsp; Two revolute joints</div><h2>Can you hit the star?</h2>
+<p>Move the shoulder and elbow. The star is at (3.46, 5.00) cm. Get within 0.05 cm to light it up.</p>
+<div class="split labGrid"><div class="plot">
+<svg id="plot" role="img" aria-label="Robot arm in a plane" viewBox="0 0 550 550"></svg>
+<div class="row tools"><label><input type="checkbox" id="path" checked> Pen trail</label><label><input type="checkbox" id="reach"> Reach limits</label><button id="erase">Clear trail</button></div></div>
+<aside class="controls"><div class="kicker">Joint angles</div>
+<label for="a">Shoulder · a <output id="av"></output></label><input id="a" type="range" min="-180" max="180" value="15">
+<label for="b">Elbow · b <output id="bv"></output></label><input id="b" type="range" min="-180" max="180" value="35">
+<div class="row presets"><button data-pose="0,0">Straight</button><button data-pose="0,90">Right angle</button><button data-pose="0,180">Folded</button><button data-pose="30,60">Star solution</button></div>
+<div class="stats"><div>Tip x (cm)<b id="x"></b></div><div>Tip y (cm)<b id="y"></b></div><div>Heading<b id="phi"></b></div></div>
+<div id="distance" role="status"></div>
+<details><summary>Need a hint?</summary>Start with the shoulder at 30°. Then bend the elbow until the second link points straight up.</details></aside></div>
+<div class="explain"><div><h3>Why does the pen move?</h3>
+<p>The green link turns about the origin. The blue link starts at the elbow and turns relative to the green link. Its direction from the horizontal is <b>a + b</b>. Positive angles turn counterclockwise.</p>
+<div class="equation">x = 4 cos a + 3 cos(a + b)<br>y = 4 sin a + 3 sin(a + b)</div><p id="calc"></p></div>
+<div><h3>Read the pose matrix</h3><p>With column vectors, multiply A(a, 4) by A(b, 3). Each A rotates the frame and places its origin along the new x axis. The highlighted column locates the pen.</p><div id="matrix" aria-label="Homogeneous transformation"></div>
+<p class="small">The rotation block gives the heading. Entries are rounded for display. This ideal arm has rigid links and unrestricted joints.</p></div></div>
+<div class="challenge"><div class="kicker">Quick check</div><h3>With a = 90° and b = −90°, where does the pen land?</h3><div class="row presets" id="answers"><button>(0, 7)</button><button>(3, 4)</button><button>(4, 3)</button></div><p id="feedback" role="status"></p></div>
+</section>
+<section id="about" hidden>
+<div class="eyebrow">Reflection &amp; acknowledgments</div><h2>One arm, three explanations.</h2>
+<div class="essay"><h3>Who is this for?</h3><p>A student with two strips of paper can investigate the same question as an engineering student with a matrix. Arm Lab connects these experiences through a shared pen, two links and a single star.</p>
+<h3>What changed between lessons?</h3><p>For ages 13–15, we invite a prediction before showing the trail. For high school learners, the trail becomes a pair of measured steps. University learners can inspect the moving reference frames and recover the same steps by multiplying transformations.</p>
+<p>The hardest detail to show is where the second angle begins. A dashed extension at the elbow marks its reference direction. Keeping the colours and target fixed makes it possible to return to the first lesson whenever the notation gets in the way.</p>
+<h3>What would we test next?</h3><p>Ask each learner to predict a new pose before moving the sliders. A correct answer and an explanation of the elbow reference would tell us more than a video view count. No learner feedback is assumed here.</p>
+<h3>Credits</h3><p><b>Project team</b> &nbsp; <span class="team"></span><br>CSC4702 · Universiti Putra Malaysia · Semester 1, 2026–27</p><p>Course brief supplied by the teaching team. The scripts, software, diagrams and sound cues were developed with AI assistance. Optional narration uses the browser’s speech service.</p>
+<h3>References</h3><ol><li>CSC4702/CCS4702 (2026). <i>Community Engagement through Robotics Education.</i> Group project brief, 21 November.</li>
+<li>Lynch, K. M., &amp; Park, F. C. <i>Modern Robotics</i>, <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/">§3.3.1, Homogeneous Transformation Matrices</a>. This project uses the two-dimensional counterpart of the spatial representation.</li>
+<li>Lynch, K. M., &amp; Park, F. C. <i>Modern Robotics</i>, <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/">§4.1.1, Forward Kinematics in the Space Frame</a>. The arm here uses two planar revolute joints.</li></ol></div></section>
+</main><footer>ARM LAB &nbsp; / &nbsp; CSC4702 &nbsp; · &nbsp; FORWARD KINEMATICS</footer>
+<script src="team.js"></script><script src="lessons.js"></script><script src="arm.js"></script><script src="app.js"></script></body></html>
